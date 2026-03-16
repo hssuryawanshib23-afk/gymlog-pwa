@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0f0f0f;
+  --bg-elevated: #151515;
+  --card: #1a1a1a;
+  --text: #f7f4ec;
+  --muted: #9e9ea8;
+  --push: #ef4444;
+  --pull: #3b82f6;
+  --leg: #a855f7;
+  --great: #22c55e;
+  --mid: #eab308;
+  --low: #ef4444;
+  font-family: "Trebuchet MS", "Aptos", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(239, 68, 68, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 26%),
+    radial-gradient(circle at bottom center, rgba(168, 85, 247, 0.12), transparent 30%),
+    var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  padding: 1.5rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    linear-gradient(120deg, rgba(239, 68, 68, 0.1), rgba(59, 130, 246, 0.1));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -45% auto;
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(59, 130, 246, 0.1));
+  filter: blur(24px);
+  border-radius: 999px;
+}
+
+.glass-button,
+.ghost-button,
+.action-button,
+.fab-button,
+.stepper-button,
+.feeling-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 20px;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.glass-button {
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ghost-button {
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.action-button {
+  padding: 0.9rem 1.2rem;
+  color: #111;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f7f4ec, #d5d0c8);
+}
+
+.fab-button {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(6.25rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  padding: 1rem 1.3rem;
+  font-weight: 800;
+  color: #111;
+  background: linear-gradient(135deg, #f7f4ec, #d5d0c8);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+}
+
+.stepper-button {
+  min-width: 48px;
+  padding: 0.7rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #111;
+  background: #f7f4ec;
+}
+
+.feeling-button {
+  padding: 0.85rem 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.feeling-button[data-feeling="great"] {
+  background: rgba(34, 197, 94, 0.18);
+  color: #9bf3bc;
+  border: 1px solid rgba(34, 197, 94, 0.24);
+}
+
+.feeling-button[data-feeling="mid"] {
+  background: rgba(234, 179, 8, 0.18);
+  color: #f7dd79;
+  border: 1px solid rgba(234, 179, 8, 0.24);
+}
+
+.feeling-button[data-feeling="low"] {
+  background: rgba(239, 68, 68, 0.18);
+  color: #ffb4b4;
+  border: 1px solid rgba(239, 68, 68, 0.24);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+@media (min-width: 640px) {
+  .fab-button {
+    right: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+  }
+}
